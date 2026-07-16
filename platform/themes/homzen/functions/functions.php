@@ -126,9 +126,6 @@ app()->booted(function (): void {
         'no-layout' => __('No Layout'),
     ]);
 
-    // We're using nice-select which is already included in the theme
-    // No need to add Select2 library
-
     register_sidebar([
         'id' => 'top_footer_sidebar',
         'name' => __('Top Footer Sidebar'),
@@ -276,20 +273,6 @@ app()->booted(function (): void {
 
                 if (RealEstateHelper::isRegisterEnabled()) {
                     $registerForm = RegisterForm::create()
-                        ->columns()
-                        ->when(! setting('real_estate_hide_username_in_registration_page', false), function (RegisterForm $form): void {
-                            $form->modify('phone', PhoneNumberField::class, ['colspan' => 2]);
-                        })
-                        ->modify('agree_terms_and_policy', OnOffCheckboxField::class, ['colspan' => 2])
-                        ->modify('login', HtmlField::class, [
-                            'colspan' => 2,
-                            'html' => sprintf(
-                                '<div class="mt-3">%s <a href="%s" class="text-decoration-underline">%s</a></div>',
-                                __('Already have an account?'),
-                                route('public.account.login'),
-                                __('Login')
-                            ),
-                        ])
                         ->setFormOption('has_wrapper', 'no');
                 }
 
@@ -385,11 +368,7 @@ app()->booted(function (): void {
                     'video_thumbnail_input' => ['nullable', new MediaImageRule()],
                 ]);
 
-                /**
-                 * @var Property $model
-                 */
                 $model = $form->setRequest($request)->getModel();
-
                 $model->saveMetaDataFromFormRequest('video_thumbnail', $request);
             }, 175);
 

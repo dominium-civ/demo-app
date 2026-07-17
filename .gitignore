@@ -61,5 +61,6 @@ storage/framework/maintenance.php
 .taskmaster/
 .opencode/
 AGENTS.md
+Documentation.md
 plans/templates/
 release-manifest.json

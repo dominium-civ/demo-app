@@ -2,8 +2,8 @@
 
 return [
     [
-        'name' => 'Users',
-        'flag' => 'users.index',
+        'name' => 'Users', //Répresente toutes les permissions liées aux utilisateurs
+        'flag' => 'users.index', //Est l'identifiant unique de la permission
         'parent_flag' => 'core.system',
     ],
     [
@@ -21,10 +21,9 @@ return [
         'flag' => 'users.destroy',
         'parent_flag' => 'users.index',
     ],
-
     [
         'name' => 'Roles',
-        'flag' => 'roles.index',
+        'flag' => 'roles.index', //Voir la liste des rôles
         'parent_flag' => 'core.system',
     ],
     [

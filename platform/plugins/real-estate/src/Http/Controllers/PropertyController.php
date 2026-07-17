@@ -37,7 +37,7 @@ class PropertyController extends BaseController
 
         return $dataTable->renderTable();
     }
-
+    
     public function create()
     {
         $this->pageTitle(trans('plugins/real-estate::property.create'));
